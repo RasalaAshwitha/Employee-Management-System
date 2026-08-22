@@ -28,19 +28,15 @@ This system provides a complete solution for managing employee information acros
 - Generate comprehensive payroll reports
 - Provide HR insights for decision-making
 
----
 
 ## Database Schema
 
 The system uses a normalized database structure with 6 main tables:
 
-```
 JobDepartment ──┬──→ Employee ──┬──→ Qualification
                 │               ├──→ Leaves
                 └──→ SalaryBonus ┴──→ Payroll
-```
 
----
 
 ## Features
 
@@ -92,21 +88,18 @@ JobDepartment ──┬──→ Employee ──┬──→ Qualification
 ### Setup Steps
 
 1. **Create Database**
-   ```sql
+   sql
    USE UNIVERSITY;
-   ```
+
 
 2. **Run the SQL Script**
    - Open the `EMPLOYEE MANAGEMENT SYSTEM - SQL.sql` file
    - Execute all queries to create tables and insert sample data
 
 3. **Verify Installation**
-   ```sql
+4.     sql
    SELECT COUNT(*) AS Total_Employees FROM Employee;
-   ```
-
----
-
+ 
 ## Database Tables
 
 ### 1. **JobDepartment**
@@ -127,8 +120,6 @@ Stores job roles and department information
 - Sales Executive (Sales): 3-7 LPA
 - Marketing Specialist (Marketing): 4-8 LPA
 
----
-
 ### 2. **SalaryBonus**
 Manages salary and bonus information for each job role
 
@@ -139,8 +130,6 @@ Manages salary and bonus information for each job role
 | amount | DECIMAL(10,2) | Monthly salary amount |
 | annual | DECIMAL(10,2) | Annual salary |
 | bonus | DECIMAL(10,2) | Annual bonus amount |
-
----
 
 ### 3. **Employee**
 Core employee information
@@ -159,7 +148,6 @@ Core employee information
 
 **Sample:** 10 employees across 5 departments
 
----
 
 ### 4. **Qualification**
 Employee qualifications and certifications
@@ -171,8 +159,6 @@ Employee qualifications and certifications
 | Position | VARCHAR(50) | Position title |
 | Requirements | VARCHAR(255) | Qualification details (B.Tech, MBA, CA, etc.) |
 | Date_In | DATE | Date acquired |
-
----
 
 ### 5. **Leaves**
 Employee leave records
@@ -190,7 +176,6 @@ Employee leave records
 - Personal Work, Vacation, Emergency
 - Health Checkup
 
----
 
 ### 6. **Payroll**
 Payroll processing records
@@ -206,7 +191,6 @@ Payroll processing records
 | report | TEXT | Processing status |
 | total_amount | DECIMAL(10,2) | Total payroll amount |
 
----
 
 ## Key Queries
 
@@ -227,7 +211,7 @@ ORDER BY Total_Employees DESC;
 ```
 
 ### 3. Department Salary Analysis
-```sql
+sql
 SELECT
     jd.jobdept AS Department,
     SUM(sb.amount) AS Total_Monthly_Salary
@@ -236,10 +220,9 @@ JOIN JobDepartment jd ON e.Job_ID = jd.Job_ID
 JOIN SalaryBonus sb ON jd.Job_ID = sb.Job_ID
 GROUP BY jd.jobdept
 ORDER BY Total_Monthly_Salary DESC;
-```
 
 ### 4. Top 3 Highest Earners
-```sql
+sql
 SELECT TOP 3
     CONCAT(e.firstname,' ',e.lastname) AS Employee_Name,
     jd.name AS Job_Role,
@@ -250,54 +233,47 @@ FROM Employee e
 JOIN JobDepartment jd ON e.Job_ID = jd.Job_ID
 JOIN SalaryBonus sb ON jd.Job_ID = sb.Job_ID
 ORDER BY Total_Compensation DESC;
-```
 
 ### 5. Most Common Qualifications
-```sql
+sql
 SELECT
     Requirements AS Qualification,
     COUNT(*) AS Employee_Count
 FROM Qualification
 GROUP BY Requirements
 ORDER BY Employee_Count DESC;
-```
 
 ### 6. Leave Patterns
-```sql
+sql
 SELECT
     reason,
     COUNT(*) AS Number_of_Employees
 FROM Leaves
 GROUP BY reason
 ORDER BY Number_of_Employees DESC;
-```
 
----
 
 ## Usage Examples
 
 ### Check Employee Details
-```sql
+sql
 SELECT emp_ID, firstname, lastname, emp_email, age FROM Employee;
-```
 
 ### View Payroll Records
-```sql
+sql
 SELECT p.payroll_ID, CONCAT(e.firstname,' ',e.lastname) AS Employee, 
        p.date, p.total_amount, p.report
 FROM Payroll p
 JOIN Employee e ON p.emp_ID = e.emp_ID
 ORDER BY p.date DESC;
-```
-
 ### Find Employees by Department
-```sql
+sql
 SELECT e.*, jd.jobdept, jd.name
 FROM Employee e
 JOIN JobDepartment jd ON e.Job_ID = jd.Job_ID
 WHERE jd.jobdept = 'IT'
 ORDER BY e.firstname;
-```
+
 
 ---
 
@@ -306,7 +282,7 @@ ORDER BY e.firstname;
 ### 1. **Burnout Risk Assessment**
 Identifies employees showing burnout indicators based on leave patterns and compensation
 
-```sql
+sql
 SELECT
     CONCAT(e.firstname,' ',e.lastname) AS Employee_Name,
     jd.jobdept,
@@ -425,13 +401,9 @@ Contributions are welcome! To contribute:
 4. Push to the branch (`git push origin feature/improvement`)
 5. Open a Pull Request
 
----
-
 ## License
 
 This project is open source and available under the MIT License.
-
----
 
 ## Contact & Support
 
@@ -439,14 +411,10 @@ For questions, suggestions, or support, please open an issue in the GitHub repos
 
 **Author:** Rasala Ashwitha
 
----
-
 ## Acknowledgments
 
 - SQL Server documentation and best practices
 - HR analytics and workforce management principles
 - Employee data management strategies
-
----
 
 **Last Updated:** 2025
